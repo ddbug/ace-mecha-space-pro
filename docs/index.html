@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111c">
+<meta name="description" content="【PICO Space Program 参赛作品】驾驶苍隼，从云鲸号甲板弹射，守住红沙峡谷中的断环井。">
+<meta property="og:title" content="皇牌机甲：断环井防卫战">
+<meta property="og:image" content="https://ddbug.github.io/ace-mecha-space-pro/cover.jpg">
+<link rel="icon" href="icon.png">
+<title>皇牌机甲：断环井防卫战 · ACE MECHA</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf4ff;--low:#aec3d6;--cyan:#77ebe4;--gold:#ffbf63;--line:#274051;--plate:#101e2c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.4rem}
+body{margin:0;background:#08111c;color:var(--ink);font:16px/1.82 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-underline-offset:.32em}
+a:hover{color:var(--cyan)}
+.wrap{width:min(1232px,91%);margin:auto}
+header,nav,footer,.nav,.strip,.panel,.tools{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{height:84px}
+.word{font:italic 1000 21px/1 Arial,sans-serif;letter-spacing:-.04em;text-decoration:none}
+.word span{color:var(--cyan)}
+nav{font-size:.91rem;color:var(--low)}
+nav a,footer a{text-decoration:none}
+.feature{position:relative;overflow:hidden;border:1px solid #46647a;background:#142534;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)}
+img{display:block;max-width:100%;height:auto}
+.feature img{width:100%}
+.strip{flex-wrap:wrap;background:var(--plate);border-left:3px solid var(--cyan);padding:.8rem 1.4rem;color:var(--low);gap:10px 16px}
+.mono,.code,time{font:700 13px/1.6 "Cascadia Mono",Consolas,monospace;letter-spacing:.09em;color:var(--cyan)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(2.1rem,5.7vw,4.5rem);font-weight:900;letter-spacing:-.045em;line-height:1.13;margin-block:16px 24px}
+h1 b{color:var(--gold)}
+h2{font-size:clamp(1.65rem,3.2vw,2.55rem);line-height:1.32;margin-top:8px}
+p{color:var(--low);text-wrap:pretty}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:8%;padding:56px 0 70px}
+.intro p{font-size:1.04rem;max-width:42em}
+.stages{list-style:none;padding:0;margin:0;position:relative}
+.stages li{display:flex;gap:19px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.stages li:last-child time{color:var(--gold)}
+.stages time{font-size:1rem}
+section{margin-bottom:82px}
+.panel{margin-bottom:22px}
+button,.button{border:1px solid #476278;background:transparent;color:inherit;cursor:pointer;min-height:46px;min-width:46px;padding:.48rem 1rem;font:inherit}
+button:hover,.button:hover{color:var(--cyan);border-color:var(--cyan)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.tools{gap:10px}
+figure{background:var(--plate);border:1px solid var(--line)}
+figure img{aspect-ratio:16/9;width:100%;object-fit:contain}
+figcaption{display:flex;align-items:baseline;padding:18px 24px;gap:22px}
+figcaption strong{font-size:1.18rem;white-space:nowrap}
+figcaption span{color:var(--low)}
+.track{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.track button{min-height:0;min-width:0;padding:0;opacity:.66;border:2px solid transparent}
+.track button[aria-pressed=true]{opacity:1;border-color:var(--gold)}
+.track button:hover{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);margin-top:28px}
+.grid article{padding:26px 36px 28px 0}
+.grid article+article{padding-left:36px;border-left:1px solid var(--line)}
+.grid h3{font-size:1.25rem;margin:0 0 7px}
+.grid h3 span{font-size:.91rem;margin-right:18px}
+kbd{font:700 1rem/1.6 monospace;display:inline-flex;justify-content:center;min-width:2rem;border:1px solid #6087a5;background:var(--plate);border-radius:5px;color:var(--ink)}
+.pilot{margin-top:1.3rem}
+.small{font-size:.91rem}
+footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--low);padding:22px 0 44px;flex-wrap:wrap}
+@media(max-width:780px){header{height:68px}nav{gap:16px}.intro,.grid{grid-template-columns:1fr;gap:0}.intro{padding:32px 0 50px}.stages{margin-top:20px}.strip{font-size:.78rem;padding:10px 12px}.mono{font-size:.72rem}.panel{align-items:end;gap:10px}.tools{gap:6px}.tools button{padding:.2rem}.grid article,.grid article+article{padding:20px 0;border:0}.grid article+article{border-top:1px solid var(--line)}section{margin-bottom:56px}figcaption{display:block;padding:15px}figcaption span{display:block;font-size:.93rem}.track{gap:3px}.track button{padding:4px 0}.word{font-size:18px}}
+@media(max-width:410px){.panel .code{display:none}header nav{font-size:.81rem}.word{font-size:16px}.strip .mono{letter-spacing:.05em}.strip{gap:4px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="word" href="#brief">ACE <span>MECHA</span></a><nav aria-label="作品导航"><a href="#gallery">座舱实景</a><a href="#controls">驾驶手册</a></nav></header>
+<main>
+<div class="feature"><img src="cover.jpg" width="2560" height="1440" alt="皇牌机甲，苍隼持枪掠过红色峡谷"></div>
+<div class="strip"><div class="mono">PICO SPACE PROGRAM &nbsp; / &nbsp; 2026</div><span>全沉浸 VR &nbsp; · &nbsp; 坐姿 &nbsp; · &nbsp; 双手柄</span></div>
+<div class="intro" id="brief">
+<div><span class="mono">S01 &nbsp; / &nbsp; RING WELL</span><h1>断环井<b>防卫战</b></h1><p>甲板两侧的灯列逐次点亮。倒数结束，电磁轨道将你和苍隼送入红沙峡谷。敌机开始绕过山壁，冲向断环中央的升降站。你要决定，什么时候追击，什么时候掉头回防。</p></div>
+<ol class="stages" aria-label="防卫时间线">
+<li><time>00:00</time> 认清断环，截住首批敌机</li>
+<li><time>03:00</time> 增援加快，缩短离站追击距离</li>
+<li><time>05:00</time> 最多十架来袭，优先击落近站目标</li>
+<li><time>08:00</time> 等待锁定，亲手按下全弹发射</li>
+</ol></div>
+<section id="gallery" aria-labelledby="gallery-title">
+<div class="panel"><div><span class="mono">COCKPIT &nbsp; / &nbsp; UNITY</span><h2 id="gallery-title">从格纳库到战区</h2></div>
+<div class="tools"><span class="code" id="count">01 / 07</span><button type="button" id="prev" aria-label="上一张">←</button><button type="button" id="next" aria-label="下一张">→</button></div></div>
+<figure><img id="photo" src="01-hangar-lift.jpg" width="2560" height="1440" alt="格纳库升降台"><figcaption aria-live="polite"><strong id="shotTitle">双杆就绪</strong><span id="shotText">先让双手靠近操纵杆，再按住两侧握键。</span></figcaption></figure>
+<div class="track" id="track" role="group" aria-label="选取游戏画面"></div>
+<p class="small pilot">画面来自 Unity 游戏内驾驶舱回放，采用单眼取景。头显中的视野随头部转动。</p>
+</section>
+<section id="controls"><span class="mono">FLIGHT MANUAL &nbsp; / &nbsp; PICO SPACE PRO</span><h2>坐稳，双手放到身前</h2>
+<p class="pilot">右手指向「开始出击」，扣扳机确认。低头找到两根操纵杆，靠近后按住侧握键。双手握稳，升降台就会启动。</p>
+<div class="grid"><article><h3><span class="mono">L</span>速度与航向</h3><p>左杆前推加速，后拉减速，左右移动改变航向。需要在升降站旁急转时，先把速度降下来。</p></article><article><h3><span class="mono">R</span>姿态与开火</h3><p>右杆前后控制俯仰，左右控制横滚。转头用中央准星追踪目标，扣右扳机开火。</p></article></div>
+<p class="pilot">终幕锁定后松开再按 <kbd>A</kbd> 齐射。按右手 <kbd>B</kbd> 重新居中。飞行中用左手菜单键暂停。如感到不适，请立即休息。</p>
+</section></main>
+<footer><span>皇牌机甲：断环井防卫战 &nbsp; · &nbsp; 1.1.0</span><div class="nav"><a href="https://github.com/ddbug/ace-mecha-space-pro">GitHub 仓库 ↗</a><a href="https://ace-mecha-privacy-cn.tidyactor129.chatgpt.site/">隐私与数据 ↗</a></div></footer>
+</div>
+<script>
+const shots=[
+["01-hangar-lift.jpg","双杆就绪","先让双手靠近操纵杆，再按住两侧握键。"],
+["02-electromagnetic-launch.jpg","电磁弹射","灯列亮起，朝向轨道尽头，等待倒计时归零。"],
+["03-ring-well-defense.jpg","守住升降站","看清白色断环的位置，留意座舱内的方位与距离提示。"],
+["04-enemy-reinforcements.jpg","敌方增援","拉起机头转回断环，从侧面截住向中央升降站突进的敌机。"],
+["05-multi-target-lock.jpg","多目标锁定","保持航向，等待所有锁定标志就绪。"],
+["06-full-burst-launch.jpg","全弹发射","按下右手 A 键，发射最后一轮齐射。"],
+["07-first-impact.jpg","命中","观察弹道末端，确认最后一批敌机被击落。"]
+];
+const el=id=>document.getElementById(id);
+let index=0;
+const buttons=shots.map(([url,title],i)=>{
+const b=document.createElement("button"),im=new Image();
+b.type="button"; b.setAttribute("aria-label",title); im.src=url;im.alt="";im.width=2560;im.height=1440;b.append(im);
+b.addEventListener("click",()=>show(i));el("track").append(b);return b;
+});
+function show(i){
+index=(i+shots.length)%shots.length;
+const [url,title,desc]=shots[index];
+el("photo").src=url;el("photo").alt=title;el("shotTitle").textContent=title;el("shotText").textContent=desc;
+el("count").textContent=String(index+1).padStart(2,"0")+" / 07";
+buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(index===j)));
+}
+el("prev").onclick=()=>show(index-1);
+el("next").onclick=()=>show(index+1);
+el("gallery").onkeydown=e=>{if(["ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();show(index+(e.key==="ArrowRight"?1:-1));if(buttons.includes(document.activeElement))buttons[index].focus();}};
+show(0);
+</script>
+</body></html>
